@@ -1,0 +1,168 @@
+{
+  "id": "ph-read-2",
+  "title": "Reading Round 2",
+  "mode": "read-aloud",
+  "created": "2026-12-26",
+  "items": [
+    {
+      "n": 1,
+      "node": "ph.bl.l",
+      "kind": "real",
+      "text": "clap",
+      "ipa": "klæp",
+      "audio": "words/clap.mp3"
+    },
+    {
+      "n": 2,
+      "node": "ph.bl.l",
+      "kind": "pseudo",
+      "text": "blim",
+      "ipa": "blɪm",
+      "audio": "words/blim.mp3"
+    },
+    {
+      "n": 3,
+      "node": "ph.bl.l",
+      "kind": "pseudo",
+      "text": "plud",
+      "ipa": "plʌd",
+      "audio": "words/plud.mp3"
+    },
+    {
+      "n": 4,
+      "node": "ph.bl.l",
+      "kind": "pseudo",
+      "text": "glep",
+      "ipa": "glɛp",
+      "audio": "words/glep.mp3"
+    },
+    {
+      "n": 5,
+      "node": "ph.bl.r",
+      "kind": "real",
+      "text": "trip",
+      "ipa": "tɹɪp",
+      "audio": "words/trip.mp3"
+    },
+    {
+      "n": 6,
+      "node": "ph.bl.r",
+      "kind": "pseudo",
+      "text": "brug",
+      "ipa": "bɹʌg",
+      "audio": "words/brug.mp3"
+    },
+    {
+      "n": 7,
+      "node": "ph.bl.r",
+      "kind": "pseudo",
+      "text": "drob",
+      "ipa": "dɹɑb",
+      "audio": "words/drob.mp3"
+    },
+    {
+      "n": 8,
+      "node": "ph.bl.r",
+      "kind": "pseudo",
+      "text": "frim",
+      "ipa": "fɹɪm",
+      "audio": "words/frim.mp3"
+    },
+    {
+      "n": 9,
+      "node": "ph.bl.s",
+      "kind": "real",
+      "text": "stop",
+      "ipa": "stɑp",
+      "audio": "words/stop.mp3"
+    },
+    {
+      "n": 10,
+      "node": "ph.bl.s",
+      "kind": "pseudo",
+      "text": "smab",
+      "ipa": "smæb",
+      "audio": "words/smab.mp3"
+    },
+    {
+      "n": 11,
+      "node": "ph.bl.s",
+      "kind": "pseudo",
+      "text": "snup",
+      "ipa": "snʌp",
+      "audio": "words/snup.mp3"
+    },
+    {
+      "n": 12,
+      "node": "ph.bl.s",
+      "kind": "pseudo",
+      "text": "spim",
+      "ipa": "spɪm",
+      "audio": "words/spim.mp3"
+    },
+    {
+      "n": 13,
+      "node": "ph.bl.final",
+      "kind": "real",
+      "text": "lamp",
+      "ipa": "læmp",
+      "audio": "words/lamp.mp3"
+    },
+    {
+      "n": 14,
+      "node": "ph.bl.final",
+      "kind": "pseudo",
+      "text": "kimp",
+      "ipa": "kɪmp",
+      "audio": "words/kimp.mp3"
+    },
+    {
+      "n": 15,
+      "node": "ph.bl.final",
+      "kind": "pseudo",
+      "text": "hent",
+      "ipa": "hɛnt",
+      "audio": "words/hent.mp3"
+    },
+    {
+      "n": 16,
+      "node": "ph.bl.final",
+      "kind": "pseudo",
+      "text": "bilf",
+      "ipa": "bɪlf",
+      "audio": "words/bilf.mp3"
+    },
+    {
+      "n": 17,
+      "node": "ph.bl.triple",
+      "kind": "real",
+      "text": "strap",
+      "ipa": "stɹæp",
+      "audio": "words/strap.mp3"
+    },
+    {
+      "n": 18,
+      "node": "ph.bl.triple",
+      "kind": "pseudo",
+      "text": "splim",
+      "ipa": "splɪm",
+      "audio": "words/splim.mp3"
+    },
+    {
+      "n": 19,
+      "node": "ph.bl.triple",
+      "kind": "pseudo",
+      "text": "stren",
+      "ipa": "stɹɛn",
+      "audio": "words/stren.mp3"
+    },
+    {
+      "n": 20,
+      "node": "ph.bl.triple",
+      "kind": "pseudo",
+      "text": "sprot",
+      "ipa": "spɹɑt",
+      "audio": "words/sprot.mp3"
+    }
+  ]
+}

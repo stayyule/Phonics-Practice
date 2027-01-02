@@ -1,0 +1,168 @@
+{
+  "id": "class-2027-01-04",
+  "title": "Reading Practice: Vowels, v and w, Word Endings, r-Blends",
+  "mode": "read-aloud",
+  "created": "2026-12-31",
+  "items": [
+    {
+      "n": 1,
+      "node": "ph.cvc.e",
+      "kind": "real",
+      "text": "ten",
+      "ipa": "tɛn",
+      "audio": "words/ten.mp3"
+    },
+    {
+      "n": 2,
+      "node": "ph.cvc.e",
+      "kind": "real",
+      "text": "web",
+      "ipa": "wɛb",
+      "audio": "words/web.mp3"
+    },
+    {
+      "n": 3,
+      "node": "ph.cvc.e",
+      "kind": "real",
+      "text": "jet",
+      "ipa": "dʒɛt",
+      "audio": "words/jet.mp3"
+    },
+    {
+      "n": 4,
+      "node": "ph.cvc.e",
+      "kind": "pseudo",
+      "text": "leb",
+      "ipa": "lɛb",
+      "audio": "words/leb.mp3"
+    },
+    {
+      "n": 5,
+      "node": "ph.cvc.u",
+      "kind": "real",
+      "text": "hug",
+      "ipa": "hʌg",
+      "audio": "words/hug.mp3"
+    },
+    {
+      "n": 6,
+      "node": "ph.cvc.u",
+      "kind": "real",
+      "text": "bus",
+      "ipa": "bʌs",
+      "audio": "words/bus.mp3"
+    },
+    {
+      "n": 7,
+      "node": "ph.cvc.u",
+      "kind": "real",
+      "text": "mud",
+      "ipa": "mʌd",
+      "audio": "words/mud.mp3"
+    },
+    {
+      "n": 8,
+      "node": "ph.cvc.u",
+      "kind": "pseudo",
+      "text": "nug",
+      "ipa": "nʌg",
+      "audio": "words/nug.mp3"
+    },
+    {
+      "n": 9,
+      "node": "ph.cvc.mixed",
+      "kind": "real",
+      "text": "vet",
+      "ipa": "vɛt",
+      "audio": "words/vet.mp3"
+    },
+    {
+      "n": 10,
+      "node": "ph.cvc.mixed",
+      "kind": "real",
+      "text": "wet",
+      "ipa": "wɛt",
+      "audio": "words/wet.mp3"
+    },
+    {
+      "n": 11,
+      "node": "ph.cvc.mixed",
+      "kind": "real",
+      "text": "van",
+      "ipa": "væn",
+      "audio": "words/van.mp3"
+    },
+    {
+      "n": 12,
+      "node": "ph.cvc.mixed",
+      "kind": "real",
+      "text": "wig",
+      "ipa": "wɪg",
+      "audio": "words/wig.mp3"
+    },
+    {
+      "n": 13,
+      "node": "ph.cvc.i",
+      "kind": "real",
+      "text": "rib",
+      "ipa": "ɹɪb",
+      "audio": "words/rib.mp3"
+    },
+    {
+      "n": 14,
+      "node": "ph.cvc.i",
+      "kind": "real",
+      "text": "lid",
+      "ipa": "lɪd",
+      "audio": "words/lid.mp3"
+    },
+    {
+      "n": 15,
+      "node": "ph.cvc.i",
+      "kind": "real",
+      "text": "pig",
+      "ipa": "pɪg",
+      "audio": "words/pig.mp3"
+    },
+    {
+      "n": 16,
+      "node": "ph.cvc.i",
+      "kind": "pseudo",
+      "text": "zid",
+      "ipa": "zɪd",
+      "audio": "words/zid.mp3"
+    },
+    {
+      "n": 17,
+      "node": "ph.bl.r",
+      "kind": "real",
+      "text": "trap",
+      "ipa": "tɹæp",
+      "audio": "words/trap.mp3"
+    },
+    {
+      "n": 18,
+      "node": "ph.bl.r",
+      "kind": "real",
+      "text": "brim",
+      "ipa": "bɹɪm",
+      "audio": "words/brim.mp3"
+    },
+    {
+      "n": 19,
+      "node": "ph.bl.r",
+      "kind": "real",
+      "text": "frog",
+      "ipa": "fɹɑg",
+      "audio": "words/frog.mp3"
+    },
+    {
+      "n": 20,
+      "node": "ph.bl.r",
+      "kind": "pseudo",
+      "text": "frub",
+      "ipa": "fɹʌb",
+      "audio": "words/frub.mp3"
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Reading</title>
+<style>
+  :root {
+    --bg: #f7f5ef; --card: #ffffff; --ink: #1f2933; --muted: #667085; --accent: #2f6fde;
+    --line: #d8d4c8; --warn-bg: #fff4d6; --warn-line: #f0c75e; --done: #2e8b57; --bad: #b42318;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 22px; line-height: 1.45;
+    padding: max(20px, env(safe-area-inset-top)) 20px 40px; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 8px 0 20px; }
+  h2 { font-size: 24px; margin: 26px 0 12px; color: var(--muted); }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .topbar { margin-bottom: 10px; display: flex; gap: 10px; }
+  .homelink { display: inline-block; font-size: 18px; color: var(--accent); text-decoration: none;
+              padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+  a.set { display: block; color: inherit; text-decoration: none; }
+  a.set .title { font-size: 26px; font-weight: 600; }
+  a.set .meta { color: var(--muted); font-size: 18px; }
+  .badge { display: inline-block; font-size: 16px; padding: 2px 10px; border-radius: 999px;
+           background: #eef2ff; color: var(--accent); margin-left: 8px; vertical-align: middle; }
+  .badge.done { background: #e7f6ee; color: var(--done); }
+  .tag { font-size: 20px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 8px; }
+  .progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
+  .progress > div { height: 100%; background: var(--accent); }
+  .ask { text-align: center; font-size: 24px; margin: 6px 0 4px; }
+  .word { text-align: center; font-size: 96px; font-weight: 700; letter-spacing: 3px; margin: 18px 0 26px;
+          font-family: "Century Gothic", "Trebuchet MS", Verdana, sans-serif; word-break: break-all; }
+  .warn { background: var(--warn-bg); border: 2px solid var(--warn-line); border-radius: 16px;
+          padding: 18px 22px; font-size: 22px; margin: 10px 0 20px; }
+  button { font: inherit; font-size: 24px; padding: 14px 22px; border-radius: 14px; cursor: pointer;
+           border: 2px solid var(--line); background: #fff; color: var(--ink); min-height: 60px; }
+  a.button { display: inline-block; font-size: 24px; padding: 14px 22px; border-radius: 14px; text-decoration: none;
+    background: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.mic { display: block; width: 100%; min-height: 110px; font-size: 32px; font-weight: 700;
+               background: #eef2ff; border-color: var(--accent); color: var(--accent); }
+  button.mic.on { background: #fdecea; border-color: var(--bad); color: var(--bad); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+  .row { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .row button { flex: 1; }
+  .got { text-align: center; font-size: 26px; color: var(--done); font-weight: 700; margin: 4px 0 6px; }
+  .small { display: flex; justify-content: space-between; margin-top: 22px; gap: 10px; }
+  .small button { font-size: 18px; min-height: 48px; padding: 8px 14px; color: var(--muted); }
+  .nav { display: flex; gap: 12px; margin-top: 24px; }
+  .nav .primary { flex: 1; }
+  .error { color: var(--bad); }
+  .sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .snd { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center;
+         cursor: pointer; min-height: 0; display: block; width: 100%; }
+  .snd .big { font-size: 40px; font-weight: 700; font-family: "Century Gothic", "Trebuchet MS", Verdana, sans-serif; }
+  .snd .as { font-size: 18px; color: var(--muted); }
+  .snd.playing { border-color: var(--accent); background: #eef2ff; }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Loading…</p></main>
+<script src="../app/practice-log.js"></script>
+<script>
+"use strict";
+(function () {
+  const app = document.getElementById("app");
+  const setCache = {};
+  const MAX_SECONDS = 5, RATE = 16000;
+
+  // ---------- progress: ph:<setId> = {pos: n, res: {n: "rec" | "skip"}, done: bool, saved: bool}
+  // saved means the grown-up has saved the recordings, and only then may the reader start the round over (which
+  // erases them). The portal reads done to offer the first round that is not finished yet.
+  // rec: a recording of this word is saved on this device; skip: the reader said "I don't know".
+  // The recordings themselves live in IndexedDB (they are too big for localStorage) and never leave the device
+  // until the grown-up saves them on the last screen.
+  function loadState(id) {
+    try {
+      const s = JSON.parse(localStorage.getItem("ph:" + id) || "null");
+      if (s && typeof s === "object" && Object.values(s.res || {}).every(v => v === "rec" || v === "skip"))
+        return { pos: s.pos || 1, res: s.res || {}, done: !!s.done, saved: !!s.saved };
+    } catch (e) { /* ignore broken storage */ }
+    return { pos: 1, res: {}, done: false };  // also drops results from the old grown-up-judging page
+  }
+  function saveState(id, st) {
+    try { localStorage.setItem("ph:" + id, JSON.stringify(st)); } catch (e) { /* storage full or private mode */ }
+  }
+
+  // ---------- recordings in IndexedDB: key "<setId>:<n>" -> {wav: ArrayBuffer, text}
+  let dbp = null;
+  function db() {
+    if (!dbp) dbp = new Promise((ok, no) => {
+      const r = indexedDB.open("phonics-reading", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("clips");
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => no(r.error);
+    });
+    return dbp;
+  }
+  async function idb(mode, fn) {
+    const d = await db();
+    return new Promise((ok, no) => {
+      const tx = d.transaction("clips", mode), req = fn(tx.objectStore("clips"));
+      tx.oncomplete = () => ok(req && req.result);
+      tx.onerror = () => no(tx.error);
+    });
+  }
+  const putClip = (id, n, clip) => idb("readwrite", s => s.put(clip, id + ":" + n));
+  const getClip = (id, n) => idb("readonly", s => s.get(id + ":" + n));
+  const delClip = (id, n) => idb("readwrite", s => s.delete(id + ":" + n));
+  async function clearClips(id, count) { for (let n = 1; n <= count; n++) await delClip(id, n); }
+
+  // ---------- microphone -> 16 kHz mono WAV (the format the speech scorer takes)
+  // The mic is opened for each recording and released right after: on an iPad, an open mic keeps the audio in
+  // "call" mode, which makes playback (Hear yourself, Hear it) very quiet. Safari remembers the permission.
+  // The first attempt asked for raw audio (no gain control); on the iPad that came out as near silence.
+  let mic = null;  // {stream, ctx}
+  let lastPeak = 0;  // loudest sample (0..1) of the latest recording, before it was made louder
+  const QUIET = 0.02, TARGET = 0.7;  // below QUIET it is only noise; quieter-than-TARGET speech is lifted to it
+  async function openMic() {
+    if (mic) return mic;
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    mic = { stream, ctx };
+    return mic;
+  }
+  function closeMic() {
+    if (!mic) return;
+    mic.stream.getTracks().forEach(t => t.stop());
+    mic.ctx.close().catch(() => {});
+    mic = null;
+  }
+  async function startRecording() {
+    const m = await openMic();
+    await m.ctx.resume();
+    const src = m.ctx.createMediaStreamSource(m.stream);
+    const proc = m.ctx.createScriptProcessor(4096, 1, 1);
+    const chunks = [];
+    proc.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    src.connect(proc); proc.connect(m.ctx.destination);
+    return () => {
+      proc.disconnect(); src.disconnect();
+      const out = resample(chunks, m.ctx.sampleRate, RATE);
+      let peak = 0;
+      for (let i = 0; i < out.length; i++) peak = Math.max(peak, Math.abs(out[i]));
+      lastPeak = peak;
+      if (peak >= QUIET && peak < TARGET) {  // a soft voice: lift it, at most 20x
+        const g = Math.min(20, TARGET / peak);
+        for (let i = 0; i < out.length; i++) out[i] *= g;
+      }
+      closeMic();
+      return wav(out, RATE);
+    };
+  }
+  function resample(chunks, from, to) {
+    const len = chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(len);
+    let o = 0;
+    for (const c of chunks) { all.set(c, o); o += c.length; }
+    const ratio = from / to, out = new Float32Array(Math.floor(len / ratio));
+    for (let i = 0; i < out.length; i++) {  // average the input samples that fall into each output sample
+      const a = Math.floor(i * ratio), b = Math.min(len, Math.floor((i + 1) * ratio));
+      let s = 0;
+      for (let k = a; k < b; k++) s += all[k];
+      out[i] = b > a ? s / (b - a) : all[a] || 0;
+    }
+    return out;
+  }
+  function wav(samples, rate) {
+    const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVE"); str(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+    v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const x = Math.max(-1, Math.min(1, samples[i]));
+      v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+    }
+    return buf;
+  }
+
+  // ---------- a plain (uncompressed) zip, so the grown-up can send one file
+  const CRC = (() => { const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t; })();
+  function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function zip(files) {  // files: [{name, data: Uint8Array}]
+    const enc = new TextEncoder(), parts = [], central = [];
+    let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true);
+      h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, f.data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true);
+      c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, name.length, true);
+      c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + f.data.length;
+    }
+    const size = central.reduce((a, p) => a + p.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+    e.setUint32(12, size, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: "application/zip" });
+  }
+
+  // ---------- page helpers
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") e.className = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    return e;
+  }
+  function render(...nodes) {
+    app.replaceChildren(
+      el("div", { class: "topbar" },
+        el("a", { class: "homelink", href: "../index.html" }, "\u2630 Menu"),
+        el("a", { class: "homelink", href: "https://stayyule.github.io/Practice-Portal/" }, "\uD83C\uDFE0 Home")),
+      ...nodes.flat().filter(n => n != null));
+    window.scrollTo(0, 0);
+  }
+  function go(hash) { location.hash = hash; }
+  async function fetchJSON(url) {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error(url + ": " + r.status);
+    return r.json();
+  }
+  async function getSet(id) {
+    if (!setCache[id]) setCache[id] = await fetchJSON("../sets/" + encodeURIComponent(id) + ".json");
+    return setCache[id];
+  }
+  function today() {
+    const d = new Date(), pad = x => String(x).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  // ---------- sound
+  let player = null;
+  function stopSound() { if (player) { player.pause(); player = null; } }
+  function playUrl(url, note) {
+    stopSound();
+    const a = new Audio(url);
+    player = a;
+    return new Promise(done => {
+      a.addEventListener("ended", () => done(true));
+      a.addEventListener("error", () => { if (note) note.textContent = "The sound could not be loaded."; done(false); });
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {
+        if (note) note.textContent = "Tap again to hear it (check the volume and the silent switch).";
+        done(false);
+      });
+    });
+  }
+
+  // ---------- screens
+  async function home() {
+    let list;
+    try { list = (await fetchJSON("../sets/index.json")).filter(s => s.mode === "read-aloud").reverse(); }  // rounds in reading order
+    catch (e) { render(el("h1", {}, "Reading"), el("p", { class: "error" }, "Could not load the list.")); return; }
+    const cards = list.map(s => {
+      const st = loadState(s.id);
+      const badge = st.done ? el("span", { class: "badge done" }, "Done")
+        : (st.pos > 1 ? el("span", { class: "badge" }, "At #" + st.pos) : el("span", { class: "badge" }, "New"));
+      return el("a", { class: "set card", href: "#/set/" + encodeURIComponent(s.id) },
+        el("div", { class: "title" }, s.title, badge),
+        el("div", { class: "meta" }, s.count + " words"));
+    });
+    render(el("h1", {}, "Reading"),
+      el("a", { class: "set card", href: "#/sounds" },
+        el("div", { class: "title" }, "\uD83D\uDD24 Letter sounds"),
+        el("div", { class: "meta" }, "Tap a letter to hear its sound")),
+      cards);
+  }
+
+  async function sounds() {
+    let list;
+    try { list = await fetchJSON("../audio/manifest.json"); }
+    catch (e) { render(el("h1", {}, "Letter sounds"), el("p", { class: "error" }, "Could not load the sounds.")); return; }
+    const groups = [];
+    for (const s of list) {
+      let g = groups.find(x => x.name === s.group);
+      if (!g) groups.push(g = { name: s.group, items: [] });
+      g.items.push(s);
+    }
+    let busy = 0;
+    const tiles = s => {
+      const tile = el("button", { class: "snd", onclick: async () => {
+        const mine = ++busy;
+        document.querySelectorAll(".snd.playing").forEach(t => t.classList.remove("playing"));
+        tile.classList.add("playing");
+        // a tricky sound is never shown alone: it only lives inside words, so the card plays the words
+        const clips = (s.wordsOnly ? [] : ["ph_" + s.id]).concat((s.words || [s.anchor]).map(w => "w_" + w));
+        for (let i = 0; i < clips.length && mine === busy; i++) {
+          if (i) await new Promise(r => setTimeout(r, 350));
+          if (mine === busy) await playUrl("../audio/" + clips[i] + ".mp3");
+        }
+        if (mine === busy) tile.classList.remove("playing");
+      } },
+        el("div", { class: "big" }, s.label),
+        el("div", { class: "as" }, s.note || "as in " + s.anchor));
+      return tile;
+    };
+    const title = g => g === "r-controlled" ? "R-controlled vowels" : g.charAt(0).toUpperCase() + g.slice(1) + "s";
+    render(el("h1", {}, "Letter sounds"),
+      el("p", { class: "muted" }, "Tap a card: first the sound, then a word with that sound. Tricky sounds only play the words."),
+      groups.flatMap(g => [el("h2", {}, title(g.name)), el("div", { class: "sounds" }, g.items.map(tiles))]),
+      el("div", { class: "nav" }, el("button", { onclick: () => go("#/") }, "Back")));
+  }
+
+  function start(set) {
+    const st = loadState(set.id);
+    const resume = !st.done && st.pos > 1;
+    const unsaved = st.done && !st.saved;  // finished but not saved yet: never offer to start over (it erases the recordings)
+    // a round that belongs to a lesson: read the lesson page first (index.json says which page)
+    const lessonBox = el("div", {});
+    fetchJSON("../sets/index.json").then(list => {
+      const e = list.find(x => x.id === set.id);
+      if (e && e.lesson) lessonBox.append(el("div", { class: "card" },
+        el("p", {}, el("strong", {}, "Read the lesson first. "), "Finish the lesson page, then come back and read the words."),
+        el("a", { class: "button", href: "../" + e.lesson }, "Open the lesson")));
+    }).catch(() => {});
+    render(
+      el("h1", {}, set.title),
+      lessonBox,
+      el("div", { class: "card" },
+        el("p", {}, "Tap the microphone, then read the word out loud. Some words are made up \u2014 that's fine. Sound them out."),
+        el("p", { class: "muted" }, set.items.length + " words. If you don't know a word, tap \u201CI don't know\u201D.")),
+      el("div", { class: "warn" },
+        el("strong", {}, "Grown-up: "),
+        "the page asks to use the microphone \u2014 tap Allow. Sit somewhere quiet. You don't need to judge anything: " +
+        "at the end, save the recordings and send the file to the computer."),
+      el("div", { class: "nav" },
+        el("button", { onclick: () => go("#/") }, "Back"),
+        el("button", { class: "primary", onclick: async () => {
+          if (unsaved) { go("#/set/" + encodeURIComponent(set.id) + "/done"); return; }
+          if (!resume) { await clearClips(set.id, set.items.length).catch(() => {}); saveState(set.id, { pos: 1, res: {}, done: false }); }
+          go("#/set/" + encodeURIComponent(set.id) + "/" + (resume ? st.pos : 1));
+        } }, resume ? "Keep going (#" + st.pos + ")" : unsaved ? "See my reading" : (st.done ? "Start again" : "Ready"))));
+  }
+
+  // the practice pass (portal): finishing a round counts as today's phonics
+  function logReading(st) {
+    try {
+      if (st.done && window.PracticeLog) window.PracticeLog.markDone("phonics", { source: "class", self: null });
+    } catch (e) { /* the pass is a bonus: never block reading */ }
+  }
+
+  function advance(set, st, n, v) {
+    st.res[n] = v;
+    let next = n + 1;
+    while (next <= set.items.length && st.res[next] != null) next++;
+    st.pos = next;
+    if (next > set.items.length) st.done = true;
+    logReading(st);
+    saveState(set.id, st);
+    go("#/set/" + encodeURIComponent(set.id) + (st.done ? "/done" : "/" + next));
+  }
+
+  function question(set, n) {
+    const st = loadState(set.id);
+    const item = set.items[n - 1];
+    const note = el("div", { class: "muted ask" }, "");
+    const pct = Math.round(((n - 1) / set.items.length) * 100);
+    const box = el("div", {});
+    let stop = null, timer = null, heardModel = false;
+
+    function idle() {
+      box.replaceChildren(
+        el("button", { class: "mic", onclick: begin }, "\uD83C\uDFA4 Tap, then read"),
+        el("div", { class: "small" },
+          el("button", { onclick: back, disabled: n === 1 }, "\u21A9 Back"),
+          el("button", { onclick: () => { delClip(set.id, n).catch(() => {}); advance(set, st, n, "skip"); } }, "I don't know")));
+    }
+    async function begin() {
+      note.textContent = "";
+      try { stop = await startRecording(); }
+      catch (e) {
+        note.textContent = "The microphone is not available. Tap Allow, or turn it on in Settings \u203A Safari \u203A Microphone.";
+        return;
+      }
+      box.replaceChildren(el("button", { class: "mic on", onclick: finish }, "\u25CF Recording\u2026 tap when done"));
+      timer = setTimeout(finish, MAX_SECONDS * 1000);
+    }
+    async function finish() {
+      if (!stop) return;
+      clearTimeout(timer);
+      const data = stop(); stop = null;
+      if (lastPeak < QUIET) {  // nothing but noise: do not keep it, ask again
+        note.textContent = "I could hardly hear you. Hold the iPad closer, say it a bit louder, and tap to try again.";
+        delClip(set.id, n).catch(() => {});
+        idle();
+        return;
+      }
+      await putClip(set.id, n, { wav: data, text: item.text }).catch(() => { note.textContent = "Could not save the recording."; });
+      after(data);
+    }
+    function after(data) {
+      const url = URL.createObjectURL(new Blob([data], { type: "audio/wav" }));
+      const again = el("button", { onclick: () => { URL.revokeObjectURL(url); idle(); } }, "\u21BB Try again");
+      box.replaceChildren(
+        el("div", { class: "got" }, "\u2713 Got it"),
+        el("div", { class: "row" },
+          el("button", { onclick: () => playUrl(url, note) }, "\u25B6 Hear yourself"),
+          el("button", { onclick: () => { heardModel = true; again.disabled = true; playUrl("../audio/" + item.audio, note); } }, "\u25B6 Hear it"),
+          again),
+        el("div", { class: "nav" }, el("button", { class: "primary", onclick: () => advance(set, st, n, "rec") }, "Next \u2192")));
+      if (heardModel) again.disabled = true;  // a second try after hearing the answer would only copy it
+    }
+    function back() { st.done = false; st.pos = n - 1; delete st.res[n - 1]; saveState(set.id, st); go("#/set/" + encodeURIComponent(set.id) + "/" + (n - 1)); }
+
+    render(
+      el("div", { class: "tag" }, set.title + " \u00B7 " + n + " of " + set.items.length),
+      el("div", { class: "progress" }, el("div", { style: "width:" + pct + "%" })),
+      el("div", { class: "ask" }, item.kind === "pseudo" ? "Read this made-up word." : "Read this word."),
+      el("div", { class: "word" }, item.text),
+      box, note);
+    getClip(set.id, n).then(c => c && st.res[n] === "rec" ? after(c.wav) : idle()).catch(idle);
+  }
+
+  async function done(set) {
+    const st = loadState(set.id);
+    closeMic();
+    const status = el("p", { class: "muted" }, "");
+    const rec = set.items.filter(it => st.res[it.n] === "rec").length;
+    const skip = set.items.filter(it => st.res[it.n] === "skip").length;
+    function markSaved() { const s2 = loadState(set.id); s2.saved = true; saveState(set.id, s2); }
+    async function save() {
+      status.textContent = "Packing\u2026";
+      const date = today(), files = [], items = [];
+      const pad = x => String(x).padStart(2, "0");
+      for (const it of set.items) {
+        const c = st.res[it.n] === "rec" ? await getClip(set.id, it.n).catch(() => null) : null;
+        const name = c ? pad(it.n) + "-" + it.text + ".wav" : null;
+        if (c) files.push({ name, data: new Uint8Array(c.wav) });
+        items.push({ n: it.n, text: it.text, status: c ? "rec" : (st.res[it.n] === "skip" ? "skip" : "missing"), file: name });
+      }
+      const manifest = { kind: "phonics-reading", set: set.id, date, items };
+      files.unshift({ name: "manifest.json", data: new TextEncoder().encode(JSON.stringify(manifest, null, 1)) });
+      const fname = "reading-" + set.id + "-" + date + ".zip";
+      const blob = zip(files), file = new File([blob], fname, { type: "application/zip" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); markSaved(); status.textContent = "Saved."; return; }
+        catch (e) { if (e && e.name === "AbortError") { status.textContent = ""; return; } }
+      }
+      const a = el("a", { href: URL.createObjectURL(blob), download: fname });
+      document.body.append(a); a.click(); a.remove();
+      markSaved();
+      status.textContent = "Downloaded " + fname + ".";
+    }
+    render(
+      el("h1", {}, "All done!"),
+      el("p", {}, "Great reading! " + rec + (rec === 1 ? " word" : " words") + " recorded" + (skip ? ", " + skip + " skipped." : ".")),
+      el("div", { class: "warn" }, el("strong", {}, "Grown-up: "),
+        "tap \u201CSave recordings\u201D and save the file (for example to Files or OneDrive), then put it on the computer " +
+        "the same way as the math photos."),
+      el("div", { class: "nav" },
+        el("button", { onclick: () => go("#/set/" + encodeURIComponent(set.id) + "/" + set.items.length) }, "\u21A9 Back"),
+        el("button", { class: "primary", onclick: () => save().catch(() => { status.textContent = "Could not save the file."; }) }, "Save recordings")),
+      status);
+  }
+
+  async function route() {
+    const parts = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean);
+    stopSound();
+    if (parts[0] === "sounds") return sounds();
+    if (parts[0] !== "set" || !parts[1]) return home();
+    let set;
+    try { set = await getSet(decodeURIComponent(parts[1])); }
+    catch (e) { render(el("h1", {}, "Reading"), el("p", { class: "error" }, "Could not load this set.")); return; }
+    if (!parts[2]) return start(set);
+    if (parts[2] === "done") return done(set);
+    const n = parseInt(parts[2], 10);
+    if (!(n >= 1 && n <= set.items.length)) return start(set);
+    return question(set, n);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

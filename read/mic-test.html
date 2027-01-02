@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microphone test</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 22px; line-height: 1.45;
+         margin: 0; padding: max(20px, env(safe-area-inset-top)) 20px 40px; background: #f7f5ef; color: #1f2933; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 8px 0 8px; }
+  .card { background: #fff; border: 1px solid #d8d4c8; border-radius: 16px; padding: 20px; margin: 16px 0; }
+  button { font: inherit; font-size: 22px; padding: 16px 22px; border-radius: 14px; border: 1px solid #2f6fde;
+           background: #2f6fde; color: #fff; margin: 6px 6px 6px 0; }
+  button.alt { background: #fff; color: #2f6fde; }
+  button.on { background: #b42318; border-color: #b42318; }
+  button:disabled { opacity: .4; }
+  .bar { height: 26px; background: #e7e4da; border-radius: 13px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #2e8b57; }
+  .muted { color: #667085; font-size: 18px; }
+  .big { font-size: 28px; font-weight: 700; }
+  label { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Microphone test</h1>
+  <p class="muted">Tap Record, say a word like &ldquo;cat&rdquo; clearly, tap Stop. The green bar moves while you talk.</p>
+  <div class="card">
+    <label><input type="checkbox" id="raw"> Old way (raw mic, no gain control) &mdash; for comparison</label>
+    <button id="rec">&#127908; Record</button>
+    <div class="bar"><div id="live"></div></div>
+    <p class="muted" id="live-note">Live level appears here while recording.</p>
+  </div>
+  <div class="card">
+    <div class="big" id="verdict">No recording yet</div>
+    <p class="muted" id="detail"></p>
+    <button id="play" class="alt" disabled>&#9654; Play it back</button>
+    <button id="raise" class="alt" disabled>&#9654; Play it louder (&times;4 in code)</button>
+  </div>
+  <div class="card muted">
+    If playback is silent but the bar moved: check the iPad volume and the silent switch (or Control Centre mute).
+    If the bar did not move: Settings &rsaquo; Safari &rsaquo; Microphone must allow this site.
+  </div>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let stream = null, ctx = null, src = null, proc = null, chunks = [], rate = 0, url = null, audio = null, raf = 0, level = 0;
+
+  async function start() {
+    const raw = $("raw").checked;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: raw
+      ? { echoCancellation: false, noiseSuppression: false }
+      : { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    await ctx.resume();
+    rate = ctx.sampleRate; chunks = []; level = 0;
+    src = ctx.createMediaStreamSource(stream);
+    proc = ctx.createScriptProcessor(4096, 1, 1);
+    proc.onaudioprocess = e => {
+      const d = new Float32Array(e.inputBuffer.getChannelData(0)); chunks.push(d);
+      let p = 0; for (let i = 0; i < d.length; i++) p = Math.max(p, Math.abs(d[i]));
+      level = p;
+    };
+    src.connect(proc); proc.connect(ctx.destination);
+    const tick = () => { $("live").style.width = Math.min(100, level * 100 * 3) + "%"; raf = requestAnimationFrame(tick); };
+    tick();
+    $("rec").textContent = "\u25CF Stop"; $("rec").classList.add("on");
+    $("live-note").textContent = "Recording\u2026 (" + (raw ? "old raw mic" : "new settings") + ")";
+  }
+
+  function wav(samples, r, gain) {
+    const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVE"); str(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, r, true);
+    v.setUint32(28, r * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const x = Math.max(-1, Math.min(1, samples[i] * gain));
+      v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+    }
+    return buf;
+  }
+
+  let all = null;
+  function stop() {
+    cancelAnimationFrame(raf); $("live").style.width = "0";
+    proc.disconnect(); src.disconnect();
+    stream.getTracks().forEach(t => t.stop()); ctx.close().catch(() => {});
+    const len = chunks.reduce((a, c) => a + c.length, 0); all = new Float32Array(len);
+    let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+    let peak = 0, sum = 0;
+    for (let i = 0; i < len; i++) { const a = Math.abs(all[i]); if (a > peak) peak = a; sum += all[i] * all[i]; }
+    const pct = (peak * 100).toFixed(1), secs = (len / rate).toFixed(1);
+    const v = $("verdict"), d = $("detail");
+    if (peak < 0.02) { v.textContent = "\u274C Almost silent (peak " + pct + "%)"; v.style.color = "#b42318"; }
+    else if (peak < 0.1) { v.textContent = "\u26A0\uFE0F Very quiet (peak " + pct + "%)"; v.style.color = "#b26a00"; }
+    else { v.textContent = "\u2705 Good level (peak " + pct + "%)"; v.style.color = "#2e8b57"; }
+    d.textContent = secs + " s recorded at " + rate + " Hz. Healthy speech peaks at 10% or more; the first reading round peaked at 0.1\u20130.3%.";
+    $("rec").textContent = "\uD83C\uDFA4 Record"; $("rec").classList.remove("on");
+    $("live-note").textContent = "Live level appears here while recording.";
+    $("play").disabled = false; $("raise").disabled = false;
+  }
+
+  function play(gain) {
+    if (!all) return;
+    if (audio) audio.pause();
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(new Blob([wav(all, rate, gain)], { type: "audio/wav" }));
+    audio = new Audio(url);
+    audio.play().catch(() => { $("detail").textContent = "Playback was blocked. Tap Play again; check volume and the silent switch."; });
+  }
+
+  let recording = false;
+  $("rec").onclick = async () => {
+    try {
+      if (recording) { recording = false; stop(); }
+      else { await start(); recording = true; }
+    } catch (e) {
+      recording = false;
+      $("verdict").textContent = "Microphone not available"; $("detail").textContent = String(e && e.message || e);
+    }
+  };
+  $("play").onclick = () => play(1);
+  $("raise").onclick = () => play(4);
+})();
+</script>
+</body>
+</html>

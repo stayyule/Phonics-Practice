@@ -1,0 +1,32 @@
+[
+  {
+    "id": "class-2027-01-07",
+    "title": "Reading Practice: Last Sounds, Short e, v and w, r-Blends",
+    "mode": "read-aloud",
+    "created": "2027-01-01",
+    "count": 20,
+    "lesson": "classes/2027-01-07/index.html"
+  },
+  {
+    "id": "class-2027-01-04",
+    "title": "Reading Practice: Vowels, v and w, Word Endings, r-Blends",
+    "mode": "read-aloud",
+    "created": "2026-12-31",
+    "count": 20,
+    "lesson": "classes/2027-01-04/index.html"
+  },
+  {
+    "id": "ph-read-2",
+    "title": "Reading Round 2",
+    "mode": "read-aloud",
+    "created": "2026-12-26",
+    "count": 20
+  },
+  {
+    "id": "ph-read-1",
+    "title": "Reading Round 1",
+    "mode": "read-aloud",
+    "created": "2026-12-26",
+    "count": 30
+  }
+]

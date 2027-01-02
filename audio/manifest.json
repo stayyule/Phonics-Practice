@@ -1,0 +1,350 @@
+[
+ {
+  "id": "p",
+  "label": "p",
+  "ipa": "p",
+  "anchor": "pig",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "b",
+  "label": "b",
+  "ipa": "b",
+  "anchor": "ball",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "t",
+  "label": "t",
+  "ipa": "t",
+  "anchor": "top",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "d",
+  "label": "d",
+  "ipa": "d",
+  "anchor": "dog",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "k",
+  "label": "c / k",
+  "ipa": "k",
+  "anchor": "cat",
+  "group": "consonant",
+  "phrase": false
+ },
+ {
+  "id": "g",
+  "label": "g",
+  "ipa": "g",
+  "anchor": "go",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "f",
+  "label": "f",
+  "ipa": "f",
+  "anchor": "fish",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "v",
+  "label": "v",
+  "ipa": "v",
+  "anchor": "van",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "th_voiceless",
+  "label": "th (thin)",
+  "ipa": "θ",
+  "anchor": "thin",
+  "group": "consonant",
+  "phrase": false
+ },
+ {
+  "id": "th_voiced",
+  "label": "th (this)",
+  "ipa": "ð",
+  "anchor": "this",
+  "group": "consonant",
+  "phrase": false
+ },
+ {
+  "id": "s",
+  "label": "s",
+  "ipa": "s",
+  "anchor": "sun",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "z",
+  "label": "z",
+  "ipa": "z",
+  "anchor": "zip",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "sh",
+  "label": "sh",
+  "ipa": "ʃ",
+  "anchor": "ship",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "h",
+  "label": "h",
+  "ipa": "h",
+  "anchor": "hat",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "ch",
+  "label": "ch",
+  "ipa": "tʃ",
+  "anchor": "chop",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "j",
+  "label": "j",
+  "ipa": "dʒ",
+  "anchor": "jam",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "m",
+  "label": "m",
+  "ipa": "m",
+  "anchor": "moon",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "n",
+  "label": "n",
+  "ipa": "n",
+  "anchor": "net",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "ng",
+  "label": "ng",
+  "ipa": "ŋ",
+  "anchor": "ring",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "l",
+  "label": "l",
+  "ipa": "l",
+  "anchor": "leg",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "r",
+  "label": "r",
+  "ipa": "ɹ",
+  "anchor": "red",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "y",
+  "label": "y",
+  "ipa": "j",
+  "anchor": "yes",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "w",
+  "label": "w",
+  "ipa": "w",
+  "anchor": "web",
+  "group": "consonant",
+  "phrase": true
+ },
+ {
+  "id": "a_short",
+  "label": "a",
+  "ipa": "æ",
+  "anchor": "apple",
+  "group": "short vowel",
+  "phrase": true
+ },
+ {
+  "id": "e_short",
+  "label": "e",
+  "ipa": "ɛ",
+  "anchor": "egg",
+  "group": "short vowel",
+  "phrase": true
+ },
+ {
+  "id": "i_short",
+  "label": "i",
+  "ipa": "ɪ",
+  "anchor": "igloo",
+  "group": "short vowel",
+  "phrase": true
+ },
+ {
+  "id": "o_short",
+  "label": "o",
+  "ipa": "ɑ",
+  "anchor": "octopus",
+  "group": "short vowel",
+  "phrase": true
+ },
+ {
+  "id": "u_short",
+  "label": "u",
+  "ipa": "ʌ",
+  "anchor": "up",
+  "group": "short vowel",
+  "phrase": true
+ },
+ {
+  "id": "oo_short",
+  "label": "oo (book)",
+  "ipa": "ʊ",
+  "anchor": "book",
+  "group": "short vowel",
+  "phrase": false
+ },
+ {
+  "id": "a_long",
+  "label": "a_e / ai",
+  "ipa": "eɪ",
+  "anchor": "cake",
+  "group": "long vowel",
+  "phrase": false
+ },
+ {
+  "id": "e_long",
+  "label": "ee / ea",
+  "ipa": "i",
+  "anchor": "feet",
+  "group": "long vowel",
+  "phrase": false
+ },
+ {
+  "id": "i_long",
+  "label": "i_e",
+  "ipa": "aɪ",
+  "anchor": "bike",
+  "group": "long vowel",
+  "phrase": false
+ },
+ {
+  "id": "o_long",
+  "label": "o_e / oa",
+  "ipa": "oʊ",
+  "anchor": "boat",
+  "group": "long vowel",
+  "phrase": false
+ },
+ {
+  "id": "u_long",
+  "label": "oo (moon)",
+  "ipa": "u",
+  "anchor": "moon",
+  "group": "long vowel",
+  "phrase": false
+ },
+ {
+  "id": "aw",
+  "label": "aw / au",
+  "ipa": "ɔ",
+  "anchor": "saw",
+  "group": "other vowel",
+  "phrase": false
+ },
+ {
+  "id": "oi",
+  "label": "oi / oy",
+  "ipa": "ɔɪ",
+  "anchor": "coin",
+  "group": "other vowel",
+  "phrase": false
+ },
+ {
+  "id": "ow",
+  "label": "ow / ou",
+  "ipa": "aʊ",
+  "anchor": "cow",
+  "group": "other vowel",
+  "phrase": false
+ },
+ {
+  "id": "er",
+  "label": "er / ir / ur",
+  "ipa": "ɝ",
+  "anchor": "bird",
+  "group": "r-controlled",
+  "phrase": false
+ },
+ {
+  "id": "ar",
+  "label": "ar",
+  "ipa": "ɑɹ",
+  "anchor": "car",
+  "group": "r-controlled",
+  "phrase": true
+ },
+ {
+  "id": "or",
+  "label": "or",
+  "ipa": "ɔɹ",
+  "anchor": "fork",
+  "group": "r-controlled",
+  "phrase": true
+ },
+ {
+  "id": "zh",
+  "label": "s",
+  "ipa": "ʒ",
+  "anchor": "vision",
+  "group": "tricky sound",
+  "phrase": false,
+  "words": [
+   "vision",
+   "measure"
+  ],
+  "note": "as in vision, measure",
+  "wordsOnly": true
+ },
+ {
+  "id": "schwa",
+  "label": "a",
+  "ipa": "ə",
+  "anchor": "about",
+  "group": "tricky sound",
+  "phrase": false,
+  "words": [
+   "about",
+   "banana"
+  ],
+  "note": "lazy a: about, banana",
+  "wordsOnly": true
+ }
+]

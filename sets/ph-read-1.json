@@ -1,0 +1,248 @@
+{
+  "id": "ph-read-1",
+  "title": "Reading Round 1",
+  "mode": "read-aloud",
+  "created": "2026-12-26",
+  "items": [
+    {
+      "n": 1,
+      "node": "ph.cvc.a",
+      "kind": "real",
+      "text": "cat",
+      "ipa": "kæt",
+      "audio": "words/cat.mp3"
+    },
+    {
+      "n": 2,
+      "node": "ph.cvc.a",
+      "kind": "pseudo",
+      "text": "zam",
+      "ipa": "zæm",
+      "audio": "words/zam.mp3"
+    },
+    {
+      "n": 3,
+      "node": "ph.cvc.a",
+      "kind": "pseudo",
+      "text": "wab",
+      "ipa": "wæb",
+      "audio": "words/wab.mp3"
+    },
+    {
+      "n": 4,
+      "node": "ph.cvc.a",
+      "kind": "pseudo",
+      "text": "yax",
+      "ipa": "jæks",
+      "audio": "words/yax.mp3"
+    },
+    {
+      "n": 5,
+      "node": "ph.cvc.a",
+      "kind": "pseudo",
+      "text": "ral",
+      "ipa": "ɹæl",
+      "audio": "words/ral.mp3"
+    },
+    {
+      "n": 6,
+      "node": "ph.cvc.i",
+      "kind": "real",
+      "text": "dig",
+      "ipa": "dɪg",
+      "audio": "words/dig.mp3"
+    },
+    {
+      "n": 7,
+      "node": "ph.cvc.i",
+      "kind": "pseudo",
+      "text": "lim",
+      "ipa": "lɪm",
+      "audio": "words/lim.mp3"
+    },
+    {
+      "n": 8,
+      "node": "ph.cvc.i",
+      "kind": "pseudo",
+      "text": "zib",
+      "ipa": "zɪb",
+      "audio": "words/zib.mp3"
+    },
+    {
+      "n": 9,
+      "node": "ph.cvc.i",
+      "kind": "pseudo",
+      "text": "hif",
+      "ipa": "hɪf",
+      "audio": "words/hif.mp3"
+    },
+    {
+      "n": 10,
+      "node": "ph.cvc.i",
+      "kind": "pseudo",
+      "text": "wix",
+      "ipa": "wɪks",
+      "audio": "words/wix.mp3"
+    },
+    {
+      "n": 11,
+      "node": "ph.cvc.o",
+      "kind": "real",
+      "text": "hop",
+      "ipa": "hɑp",
+      "audio": "words/hop.mp3"
+    },
+    {
+      "n": 12,
+      "node": "ph.cvc.o",
+      "kind": "pseudo",
+      "text": "jod",
+      "ipa": "dʒɑd",
+      "audio": "words/jod.mp3"
+    },
+    {
+      "n": 13,
+      "node": "ph.cvc.o",
+      "kind": "pseudo",
+      "text": "rog",
+      "ipa": "ɹɑg",
+      "audio": "words/rog.mp3"
+    },
+    {
+      "n": 14,
+      "node": "ph.cvc.o",
+      "kind": "pseudo",
+      "text": "kob",
+      "ipa": "kɑb",
+      "audio": "words/kob.mp3"
+    },
+    {
+      "n": 15,
+      "node": "ph.cvc.o",
+      "kind": "pseudo",
+      "text": "vot",
+      "ipa": "vɑt",
+      "audio": "words/vot.mp3"
+    },
+    {
+      "n": 16,
+      "node": "ph.cvc.u",
+      "kind": "real",
+      "text": "sun",
+      "ipa": "sʌn",
+      "audio": "words/sun.mp3"
+    },
+    {
+      "n": 17,
+      "node": "ph.cvc.u",
+      "kind": "pseudo",
+      "text": "fup",
+      "ipa": "fʌp",
+      "audio": "words/fup.mp3"
+    },
+    {
+      "n": 18,
+      "node": "ph.cvc.u",
+      "kind": "pseudo",
+      "text": "zun",
+      "ipa": "zʌn",
+      "audio": "words/zun.mp3"
+    },
+    {
+      "n": 19,
+      "node": "ph.cvc.u",
+      "kind": "pseudo",
+      "text": "jum",
+      "ipa": "dʒʌm",
+      "audio": "words/jum.mp3"
+    },
+    {
+      "n": 20,
+      "node": "ph.cvc.u",
+      "kind": "pseudo",
+      "text": "yut",
+      "ipa": "jʌt",
+      "audio": "words/yut.mp3"
+    },
+    {
+      "n": 21,
+      "node": "ph.cvc.e",
+      "kind": "real",
+      "text": "red",
+      "ipa": "ɹɛd",
+      "audio": "words/red.mp3"
+    },
+    {
+      "n": 22,
+      "node": "ph.cvc.e",
+      "kind": "pseudo",
+      "text": "kes",
+      "ipa": "kɛs",
+      "audio": "words/kes.mp3"
+    },
+    {
+      "n": 23,
+      "node": "ph.cvc.e",
+      "kind": "pseudo",
+      "text": "wep",
+      "ipa": "wɛp",
+      "audio": "words/wep.mp3"
+    },
+    {
+      "n": 24,
+      "node": "ph.cvc.e",
+      "kind": "pseudo",
+      "text": "jeg",
+      "ipa": "dʒɛg",
+      "audio": "words/jeg.mp3"
+    },
+    {
+      "n": 25,
+      "node": "ph.cvc.e",
+      "kind": "pseudo",
+      "text": "quen",
+      "ipa": "kwɛn",
+      "audio": "words/quen.mp3"
+    },
+    {
+      "n": 26,
+      "node": "ph.cvc.mixed",
+      "kind": "real",
+      "text": "yes",
+      "ipa": "jɛs",
+      "audio": "words/yes.mp3"
+    },
+    {
+      "n": 27,
+      "node": "ph.cvc.mixed",
+      "kind": "pseudo",
+      "text": "huf",
+      "ipa": "hʌf",
+      "audio": "words/huf.mp3"
+    },
+    {
+      "n": 28,
+      "node": "ph.cvc.mixed",
+      "kind": "pseudo",
+      "text": "quil",
+      "ipa": "kwɪl",
+      "audio": "words/quil.mp3"
+    },
+    {
+      "n": 29,
+      "node": "ph.cvc.mixed",
+      "kind": "pseudo",
+      "text": "quiv",
+      "ipa": "kwɪv",
+      "audio": "words/quiv.mp3"
+    },
+    {
+      "n": 30,
+      "node": "ph.cvc.mixed",
+      "kind": "pseudo",
+      "text": "vux",
+      "ipa": "vʌks",
+      "audio": "words/vux.mp3"
+    }
+  ]
+}
